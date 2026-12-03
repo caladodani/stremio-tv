@@ -30,12 +30,9 @@
     var DEFAULT_URL = 'http://127.0.0.1:11470';
 
     // ── Ingest: ?server= wins once; localStorage is the source afterwards. ──
+    // Own-host fork: the ?server= URL parameter is ignored, so a crafted link
+    // cannot redirect stream URLs. The server is set only in Settings.
     (function ingest() {
-        var server = null;
-        try {
-            server = new URLSearchParams(window.location.search).get('server');
-        } catch (e) {}
-        if (server) RT.store.set(LS_KEY, server.replace(/\/+$/, ''));
         window.__STREMIO_SERVER_URL__ = RT.store.get(LS_KEY, DEFAULT_URL);
     })();
 

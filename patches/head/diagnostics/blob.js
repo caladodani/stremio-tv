@@ -161,18 +161,8 @@
         }
     };
 
-    // Auto-import ?cfg= on startup ONLY when present in location.search
-    try {
-        var cfgMatch = /[?&]cfg=([^&#]+)/.exec(window.location.search || '');
-        if (cfgMatch && cfgMatch[1]) {
-            var importedCount = window.__importVidaaConfig(decodeURIComponent(cfgMatch[1]));
-            if (importedCount > 0 && window.__showVidaaToast) {
-                setTimeout(function() {
-                    window.__showVidaaToast('Imported ' + importedCount + ' VIDAA settings from URL', 2600);
-                }, 800);
-            }
-        }
-    } catch (e) {}
+    // Own-host fork: no automatic import of ?cfg= from the URL, so a crafted
+    // link cannot plant settings.
 
     // ── Pre-filled GitHub Issue URL builder ────────────────────────────
     window.__buildDiagnosticIssueUrl = function() {

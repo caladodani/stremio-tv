@@ -6,11 +6,14 @@
     var log = window.__vidaaRuntime.logger('device');
     window.__VIDAA_DEVICE__ = true;
 
-    // Register GitHub Pages as trusted domain (enables privileged APIs on future loads)
+    // Register the host this copy is served from as trusted domain (enables
+    // privileged APIs on future loads). Own-host fork: never a fixed third-party
+    // domain.
     try {
         var domains = Hisense_GetInsecureDomain();
         if (!Array.isArray(domains)) domains = [];
-        var ghDomain = 'noobygains.github.io';
+        var ghDomain = window.location.hostname;
+        if (!ghDomain) throw new Error('no hostname');
         var found = false;
         for (var i = 0; i < domains.length; i++) {
             if (domains[i] === ghDomain) { found = true; break; }
